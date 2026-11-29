@@ -8,6 +8,10 @@ Folders such as Downloads often become cluttered with different types of files, 
 
 I built this project to simplify file management by automatically sorting files into appropriate folders while allowing users to preview changes before organizing.
 
+## Demo
+
+[Watch the Video Walkthrough](https://youtu.be/fxT_tattmTs)
+
 ## How It Works
 
 The Smart File Organizer follows these steps:
