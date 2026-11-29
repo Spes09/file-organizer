@@ -146,8 +146,10 @@ class TestSmartFileOrganizer(unittest.TestCase):
             with patch("sys.stdout", new_callable=StringIO) as output:
                 organizer.preview_organization([file_path], directory)
 
+            expected_target = Path("Documents") / "homework.pdf"
+
             self.assertIn(
-                "homework.pdf -> Documents/homework.pdf",
+                f"homework.pdf -> {expected_target}",
                 output.getvalue()
             )
 
@@ -177,6 +179,36 @@ class TestSmartFileOrganizer(unittest.TestCase):
         self.assertIn("Documents: 2", report)
         self.assertIn("Images: 1", report)
 
+    def test_normalize_extension(self):
+        """Test that extensions are formatted to lowercase with a leading dot."""
+        self.assertEqual(organizer.normalize_extension("PY"), ".py")
+        self.assertEqual(organizer.normalize_extension(" .txt "), ".txt")
+
+        with self.assertRaises(ValueError):
+            organizer.normalize_extension("   ")
+
+    def test_add_and_remove_extension(self):
+        """Test adding and removing extensions updates configuration."""
+        test_categories = {"Documents": [".pdf"]}
+        test_config = {
+            "categories": test_categories,
+            "other_category": "Other",
+            "ask_confirmation": True
+        }
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            config_path = Path(temp_dir) / "config.json"
+
+            with patch.object(organizer, "CONFIG_PATH", config_path), \
+                 patch.object(organizer, "CONFIG", test_config), \
+                 patch.object(organizer, "CATEGORIES", test_categories):
+                added = organizer.add_extension_to_category("Code", "PY")
+                self.assertEqual(added, ".py")
+                self.assertIn(".py", test_categories["Code"])
+
+                removed = organizer.remove_extension_from_category("Code", ".py")
+                self.assertEqual(removed, ".py")
+                self.assertNotIn(".py", test_categories["Code"])
 
 if __name__ == "__main__":
     unittest.main()
