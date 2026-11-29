@@ -14,22 +14,23 @@ The Smart File Organizer follows these steps:
 
 1. The user selects a directory to organize.
 2. The program scans the directory and identifies its files.
-3. Each file is categorized based on its extension.
+3. Each file is categorized based on its extension using customizable rules in `config.json`.
 4. The program displays a preview of the proposed file movements.
-5. The user confirms or cancels the operation.
+5. The user confirms or cancels the operation (if confirmation is enabled in `config.json`).
 6. If confirmed, the program creates category folders and moves the files.
 7. The program displays a report of the completed operations.
 
-Files are organized into categories such as:
+By default, files are organized into categories defined in `config.json`:
 
-- **Documents:** `.pdf`, `.docx`, `.txt`
-- **Images:** `.jpg`, `.png`, `.gif`
-- **Videos:** `.mp4`, `.mov`
+- **Documents:** `.pdf`, `.docx`, `.txt`, `.doc`
+- **Images:** `.jpg`, `.jpeg`, `.png`, `.gif`
+- **Videos:** `.mp4`, `.mov`, `.avi`
 - **Music:** `.mp3`, `.wav`
-- **Archives:** `.zip`, `.rar`
+- **Archives:** `.zip`, `.rar`, `.7z`
+- **Executable:** `.exe`
 - **Other:** Files with unrecognized extensions
 
-The program also prevents existing files from being overwritten by generating unique filenames when duplicates are found.
+The program also prevents existing files from being overwritten by generating unique filenames (e.g., `homework_1.pdf`) when duplicates are found.
 
 ### System Diagram
 
@@ -47,8 +48,8 @@ The following matrix prioritizes project features based on their importance and 
 ### Prioritization Explanation
 
 - **DO:** Essential features required for the core functionality of the application.
-- **SCHEDULE:** Useful improvements that can be developed after the MVP is completed.
-- **DELEGATE:** Existing Python libraries and tools will handle these tasks instead of implementing everything from scratch.
+- **SCHEDULE:** Useful improvements developed after the MVP is completed.
+- **DELEGATE:** Existing Python libraries and tools handle these tasks instead of implementing everything from scratch.
 - **DELETE:** Features that add unnecessary complexity and are outside the scope of this project.
 
 ## Tech Stack
@@ -57,12 +58,14 @@ The following matrix prioritizes project features based on their importance and 
 - **Libraries:**
   - `pathlib`: Navigate directories and inspect file paths.
   - `shutil`: Move files between directories.
-  - `json`: Store customizable file category settings.
-  - `logging`: Record operations and errors.
+  - `json`: Load customizable file category settings.
   - `unittest`: Test program functionality.
 - **External Tools:**
   - Git and GitHub: Version control and project hosting.
   - Visual Studio Code: Code editing and development.
+- **Data Storage:**
+  - Local filesystem for directory scanning and file movement.
+  - `config.json` for storing persistent category mappings and user preferences.
 
 ## Setup
 
@@ -74,14 +77,14 @@ The following matrix prioritizes project features based on their importance and 
 
 ### Installation
 
-Clone the repository:
+Clone the repository and navigate into the project folder:
 
 ```bash
 git clone https://github.com/Spes09/file-organizer
 cd file-organizer
 ```
 
-No external Python packages are required for the initial version because the project uses Python's standard library.
+No external Python packages are required because the project uses Python's standard library.
 
 ## Usage
 
@@ -91,26 +94,50 @@ Run the program from your terminal:
 python organizer.py
 ```
 
-Follow the instructions to enter the directory you want to organize.
+Follow the prompt to enter the directory you want to organize, review the preview, and confirm with `y` or `n`.
 
-For example, you could enter:
+### Example Input and Output
 
 ```text
-C:\Users\YourName\Downloads
+===== SMART FILE ORGANIZER =====
+Enter directory path: C:\Users\YourName\Downloads
+
+Found 5 files.
+
+========== ORGANIZATION PREVIEW ==========
+homework.pdf -> Documents\homework.pdf
+photo.jpg -> Images\photo.jpg
+video.mp4 -> Videos\video.mp4
+project.zip -> Archives\project.zip
+unknown.xyz -> Other\unknown.xyz
+
+==========================================
+Total files to organize: 5
+
+Proceed with organization? (y/n): y
+
+========== ORGANIZATION COMPLETE ==========
+
+Files organized: 5
+
+Documents: 1
+Images: 1
+Videos: 1
+Archives: 1
+Other: 1
+
+Operation completed successfully!
+============================================
 ```
 
-The program will scan the directory and display a preview of the proposed file movements. Confirm the operation to begin organizing your files.
-
-**Example result:**
+**Resulting folder structure:**
 
 ```text
 Downloads/
 ├── Documents/
-│   ├── homework.pdf
-│   └── notes.docx
+│   └── homework.pdf
 ├── Images/
-│   ├── photo.jpg
-│   └── screenshot.png
+│   └── photo.jpg
 ├── Videos/
 │   └── video.mp4
 ├── Archives/
@@ -119,17 +146,26 @@ Downloads/
     └── unknown.xyz
 ```
 
-## Future Plans
+## Roadmap
 
-- Customizable file categories and extensions.
-- Undo functionality.
-- Sorting files by creation or modification date.
-- A graphical user interface.
+### MVP
+- [x] Scan a user-selected directory
+- [x] Categorize files by extension
+- [x] Preview planned changes and request user confirmation
+- [x] Create category folders and move files
+- [x] Prevent overwriting files with duplicate names
+- [x] Display summary report of organized files
+
+### Schedule Quadrant Features
+- [ ] Allow users to customize file categories and settings via an interactive CLI menu (`config.json`)
+- [ ] Add an undo feature to reverse file movements
+- [ ] Organize files by creation or modification date
+- [ ] Develop a graphical user interface (GUI)
 
 ## Project Structure
 
 ```text
-smart-file-organizer/
+file-organizer/
 ├── organizer.py
 ├── config.json
 ├── README.md
@@ -138,6 +174,7 @@ smart-file-organizer/
 │   ├── eisenhower-matrix.pdf
 │   └── diagram.png
 └── tests/
+    ├── __init__.py
     └── test_organizer.py
 ```
 
