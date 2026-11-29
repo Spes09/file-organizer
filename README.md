@@ -157,7 +157,7 @@ Downloads/
 - [x] Display summary report of organized files
 
 ### Schedule Quadrant Features
-- [ ] Allow users to customize file categories and settings via an interactive CLI menu (`config.json`)
+- [x] Allow users to customize file categories and settings via an interactive CLI menu (`config.json`)
 - [ ] Add an undo feature to reverse file movements
 - [ ] Organize files by creation or modification date
 - [ ] Develop a graphical user interface (GUI)
