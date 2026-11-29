@@ -104,6 +104,65 @@ def remove_extension_from_category(category, extension):
     save_config(CONFIG)
     return extension
 
+def display_categories():
+    """
+    Display all current file categories and settings.
+    """
+    print("\n========== CURRENT SETTINGS ==========")
+
+    for category, extensions in CATEGORIES.items():
+        ext_list = ", ".join(extensions) if extensions else "(none)"
+        print(f"{category}: {ext_list}")
+
+    print(f"Other category: {CONFIG['other_category']}")
+    print(f"Ask confirmation: {CONFIG['ask_confirmation']}")
+    print("======================================")
+
+def customize_categories_menu():
+    """
+    Display a menu allowing the user to customize categories and settings.
+    """
+    while True:
+        display_categories()
+
+        print("\n[1] Add category or extension")
+        print("[2] Remove extension")
+        print("[3] Toggle confirmation prompt")
+        print("[4] Back")
+
+        choice = input("\nChoose an option (1-4): ").strip()
+
+        if choice == "1":
+            category = input("Enter category name: ").strip()
+            extension = input("Enter file extension (e.g. .py): ").strip()
+
+            try:
+                added = add_extension_to_category(category, extension)
+                print(f"\nAdded {added} to {category}.")
+            except ValueError as error:
+                print(f"\nError: {error}")
+
+        elif choice == "2":
+            category = input("Enter category name: ").strip()
+            extension = input("Enter file extension to remove: ").strip()
+
+            try:
+                removed = remove_extension_from_category(category, extension)
+                print(f"\nRemoved {removed} from {category}.")
+            except ValueError as error:
+                print(f"\nError: {error}")
+
+        elif choice == "3":
+            CONFIG["ask_confirmation"] = not CONFIG["ask_confirmation"]
+            save_config(CONFIG)
+            print(f"\nAsk confirmation set to {CONFIG['ask_confirmation']}.")
+
+        elif choice == "4":
+            break
+
+        else:
+            print("\nInvalid input. Please enter 1, 2, 3, or 4.")
+
 def scan_directory(directory):
     """
     Scan a directory and return all files inside it.
@@ -274,10 +333,11 @@ def move_file(file, category, directory):
     target = get_unique_destination(destination, file.name)
     shutil.move(str(file), str(target))
 
-def main():
-    print("===== SMART FILE ORGANIZER =====")
-
-    directory = input("Enter directory path: ").strip()
+def organize_directory():
+    """
+    Prompt the user for a directory and run the organization workflow.
+    """
+    directory = input("\nEnter directory path: ").strip()
 
     try:
         files = scan_directory(directory)
@@ -298,6 +358,25 @@ def main():
 
     except ValueError as error:
         print(f"\nError: {error}")
+
+def main():
+    while True:
+        print("\n===== SMART FILE ORGANIZER =====")
+        print("[1] Organize a directory")
+        print("[2] Customize categories")
+        print("[3] Exit")
+
+        choice = input("\nChoose an option (1-3): ").strip()
+
+        if choice == "1":
+            organize_directory()
+        elif choice == "2":
+            customize_categories_menu()
+        elif choice == "3":
+            print("\nGoodbye!")
+            break
+        else:
+            print("\nInvalid input. Please enter 1, 2, or 3.")
 
 if __name__ == "__main__":
     main()
