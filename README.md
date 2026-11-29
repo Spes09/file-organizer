@@ -12,13 +12,13 @@ I built this project to simplify file management by automatically sorting files 
 
 The Smart File Organizer follows these steps:
 
-1. The user selects a directory to organize.
-2. The program scans the directory and identifies its files.
-3. Each file is categorized based on its extension using customizable rules in `config.json`.
+1. From the startup menu, the user chooses to organize a directory or customize category settings.
+2. When organizing, the user enters a target directory path and the program scans its top-level files.
+3. Each file is categorized based on its extension using customizable rules stored in `config.json`.
 4. The program displays a preview of the proposed file movements.
 5. The user confirms or cancels the operation (if confirmation is enabled in `config.json`).
-6. If confirmed, the program creates category folders and moves the files.
-7. The program displays a report of the completed operations.
+6. If confirmed, the program creates category folders and moves the files without overwriting duplicates.
+7. The program displays a summary report of the completed operations.
 
 By default, files are organized into categories defined in `config.json`:
 
@@ -58,7 +58,7 @@ The following matrix prioritizes project features based on their importance and 
 - **Libraries:**
   - `pathlib`: Navigate directories and inspect file paths.
   - `shutil`: Move files between directories.
-  - `json`: Load customizable file category settings.
+  - `json`: Load and save customizable file category settings.
   - `unittest`: Test program functionality.
 - **External Tools:**
   - Git and GitHub: Version control and project hosting.
@@ -94,22 +94,28 @@ Run the program from your terminal:
 python organizer.py
 ```
 
-Follow the prompt to enter the directory you want to organize, review the preview, and confirm with `y` or `n`.
+Use the interactive menu to organize a directory (`1`), customize file categories and confirmation settings (`2`), or exit (`3`).
 
-### Example Input and Output
+### Example Input and Output: Organizing a Directory
 
 ```text
 ===== SMART FILE ORGANIZER =====
+[1] Organize a directory
+[2] Customize categories
+[3] Exit
+
+Choose an option (1-3): 1
+
 Enter directory path: C:\Users\YourName\Downloads
 
 Found 5 files.
 
 ========== ORGANIZATION PREVIEW ==========
-homework.pdf -> Documents\homework.pdf
-photo.jpg -> Images\photo.jpg
-video.mp4 -> Videos\video.mp4
-project.zip -> Archives\project.zip
-unknown.xyz -> Other\unknown.xyz
+homework.pdf -> Documents/homework.pdf
+photo.jpg -> Images/photo.jpg
+video.mp4 -> Videos/video.mp4
+project.zip -> Archives/project.zip
+unknown.xyz -> Other/unknown.xyz
 
 ==========================================
 Total files to organize: 5
@@ -144,6 +150,42 @@ Downloads/
 │   └── project.zip
 └── Other/
     └── unknown.xyz
+```
+
+### Customizing Categories
+
+Select option `[2]` from the main menu to add new categories or extensions, remove extensions, or toggle the confirmation prompt (changes are saved automatically to `config.json`):
+
+```text
+========== CURRENT SETTINGS ==========
+Documents: .pdf, .docx, .txt, .doc
+Images: .jpg, .jpeg, .png, .gif
+Videos: .mp4, .mov, .avi
+Music: .mp3, .wav
+Archives: .zip, .rar, .7z
+Executable: .exe
+Other category: Other
+Ask confirmation: True
+======================================
+
+[1] Add category or extension
+[2] Remove extension
+[3] Toggle confirmation prompt
+[4] Back
+
+Choose an option (1-4): 1
+Enter category name: Code
+Enter file extension (e.g. .py): .py
+
+Added .py to Code.
+```
+
+### Running Automated Tests
+
+Run the unit test suite from the project root:
+
+```bash
+python -m unittest discover tests
 ```
 
 ## Roadmap
